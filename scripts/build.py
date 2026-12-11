@@ -13,6 +13,38 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'src', ROOT / 'public'
 SITE = 'https://www.studiosongs.net'
 
+# 外部サイト・ファイルへのリンクを別タブで開く保険（JSで後から入るリンクも対象。tel:/mailto:/#/サイト内ページは触らない）
+NEWTAB_JS = """<script>
+(function(){
+  var SELF = ['www.studiosongs.net', 'studiosongs.net', location.hostname];
+  var FILE = /\\.(pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|pptx?|mp3|wav|m4a|mp4|mov)(\\?|#|$)/i;
+  function fix(a) {
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#' || /^(tel|mailto|sms|javascript):/i.test(h)) return;
+    var u; try { u = new URL(h, location.href); } catch (e) { return; }
+    if (!/^https?:$/.test(u.protocol)) return;
+    if (SELF.indexOf(u.hostname) >= 0 && !FILE.test(u.pathname)) return;
+    a.setAttribute('target', '_blank');
+    var r = (a.getAttribute('rel') || '').split(/\\s+/).filter(Boolean);
+    if (r.indexOf('noopener') < 0) { r.push('noopener'); a.setAttribute('rel', r.join(' ')); }
+  }
+  function scan(root) {
+    if (root.nodeType !== 1) return;
+    if (root.tagName === 'A') fix(root);
+    var l = root.querySelectorAll('a[href]'); for (var i = 0; i < l.length; i++) fix(l[i]);
+  }
+  scan(document.body);
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === 'attributes') fix(m.target);
+      else for (var i = 0; i < m.addedNodes.length; i++) scan(m.addedNodes[i]);
+    });
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+})();
+</script>
+"""
+
+
 LINE_BODY = ('【種別】個人練習 または 部屋貸し\n【日付】2026/11/3\n【時間】18:00〜20:00\n【部屋】B\n【お名前】\n'
              '【会員番号】会員カードのお名前の横の番号(無ければ空欄)\n【電話番号】\n【人数】1')
 
@@ -53,7 +85,7 @@ def build_top():
     page = head('STUDIO SONGS｜名古屋・千種区の音楽スタジオ（バンド練習・レコーディング）',
                 '名古屋市千種区の音楽スタジオ STUDIO SONGS（スタジオソングス）。バンド練習・個人練習・レコーディングに対応。'
                 '料金・空き状況の確認とオンライン予約、アクセス情報はこちら。TEL 052-760-6607／定休日 水曜。', '/', extra)
-    (OUT / 'index.html').write_text(page + body + '\n</body></html>\n', encoding='utf-8')
+    (OUT / 'index.html').write_text(page + body + '\n' + NEWTAB_JS + '</body></html>\n', encoding='utf-8')
 
 
 RULE_CSS = '''<style>
@@ -100,7 +132,7 @@ def build_rules(slug, title, desc):
     out.append('<a class="back" href="/">← STUDIO SONGS トップへ</a>')
     page = head(f'{title}｜STUDIO SONGS（名古屋市千種区の音楽スタジオ）', desc, f'/{slug}', RULE_CSS)
     page += f'<div id="s01" class="seg">\n{tb}\n<main class="rules">\n' + '\n'.join(out) + '\n</main>\n</div>\n'
-    page += ft + '\n</body></html>\n'
+    page += ft + '\n' + NEWTAB_JS + '</body></html>\n'
     (OUT / f'{slug}.html').write_text(page, encoding='utf-8')
 
 
@@ -110,7 +142,7 @@ def build_404():
                 RULE_CSS + '<meta name="robots" content="noindex">\n')
     page += (f'<div id="s01" class="seg">\n{tb}\n<main class="rules"><h1>ページが見つかりません</h1>'
              '<p>お探しのページは移動したか、なくなった可能性があります。</p>'
-             '<a class="back" href="/">← STUDIO SONGS トップへ</a></main>\n</div>\n' + ft + '\n</body></html>\n')
+             '<a class="back" href="/">← STUDIO SONGS トップへ</a></main>\n</div>\n' + ft + '\n' + NEWTAB_JS + '</body></html>\n')
     (OUT / '404.html').write_text(page, encoding='utf-8')
 
 
