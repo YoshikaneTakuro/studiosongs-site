@@ -43,7 +43,7 @@
     <table class="nm-tbl">
       <tbody>
         <tr class="off"><th>12/30<small>(水)</small></th><td>定休日</td></tr>
-        <tr class="sp"><th>12/31<small>(木)</small></th><td>13:00〜20:00</td></tr>
+        <tr class="sp"><th>12/31<small>(木)</small></th><td>13:00〜20:00<small>20:00〜 カウントダウンオープンマイク</small></td></tr>
         <tr class="off"><th>1/1<small>(金・祝)</small></th><td>休業</td></tr>
         <tr class="sp"><th>1/2<small>(土)</small></th><td>11:00〜20:00</td></tr>
         <tr class="sp"><th>1/3<small>(日)</small></th><td>11:00〜20:00</td></tr>
@@ -55,8 +55,16 @@
     </table>
     <p class="nm-note">ご予約はLINE・お電話で受け付けています。<br>来年もよろしくお願いいたします。</p>
   </div>
+  <div class="nm-in nm-event" id="countdown-om" data-until="2027-01-01T06:00:00+09:00">
+    <p class="nm-eyebrow">Event</p>
+    <h2>STUDIO SONGS<br>カウントダウンオープンマイク</h2>
+    <p class="nm-when">12/31<small>(木)</small> 20:00〜<small class="nm-sub">営業終了後に開催</small></p>
+    <p class="nm-open">どなたでも参加できます</p>
+    <div class="nm-price"><b>3,000<small>円</small></b><span>年越しそば・軽食・飲み放題付き</span></div>
+    <p class="nm-note">お問い合わせはLINE・お電話（052-760-6607）でどうぞ。<br>みんなで一緒に年を越しましょう！</p>
+  </div>
 </section>
-<script>(function(){var e=document.getElementById('nenmatsu');if(e&&Date.now()>=Date.parse(e.getAttribute('data-until')))e.remove();})();</script>
+<script>(function(){['countdown-om','nenmatsu'].forEach(function(id){var e=document.getElementById(id);if(e&&Date.now()>=Date.parse(e.getAttribute('data-until')))e.remove();});})();</script>
 <section class="sec greet" id="greeting"><div class="in">
   <div class="eyebrow">Welcome</div>
   <h2>ごあいさつ</h2>
