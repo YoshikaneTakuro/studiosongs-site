@@ -522,3 +522,19 @@ html,body{margin:0;padding:0;background:#1b1b1f}html{scroll-behavior:smooth}#s01
 #s02 .grid{grid-template-columns:minmax(0,1fr)}
 @media(min-width:700px){#s02 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1000px){#s02 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 年末年始のお知らせ（期間が過ぎると自動で非表示） */
+#s01 .nenmatsu{background:var(--yellow);color:var(--ink);padding:28px 16px 30px;text-align:center}
+#s01 .nm-in{max-width:560px;margin:0 auto;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:22px 16px 18px;box-shadow:6px 6px 0 var(--ink)}
+#s01 .nm-eyebrow{margin:0;font-family:'Oswald','Noto Sans JP',sans-serif;letter-spacing:.22em;font-size:13px;font-weight:700;color:var(--pink);text-transform:uppercase}
+#s01 .nenmatsu h2{margin:4px 0 14px;font-size:clamp(21px,5.6vw,28px);line-height:1.35;font-weight:900}
+#s01 .nm-tbl{width:100%;border-collapse:collapse;font-size:clamp(17px,4.6vw,19px);line-height:1.4}
+#s01 .nm-tbl th,#s01 .nm-tbl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+#s01 .nm-tbl tr:last-child th,#s01 .nm-tbl tr:last-child td{border-bottom:0}
+#s01 .nm-tbl th{width:40%;text-align:left;font-weight:700;white-space:nowrap}
+#s01 .nm-tbl td{text-align:right;font-weight:700}
+#s01 .nm-tbl small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+#s01 .nm-tbl th small{display:inline;margin-left:2px}
+#s01 .nm-tbl tr.off td{color:var(--pink)}
+#s01 .nm-tbl tr.sp td{color:var(--pink-d)}
+#s01 .nm-note{margin:14px 0 0;font-size:15px;line-height:1.7;color:var(--mute)}
